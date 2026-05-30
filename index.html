@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم بهار - حجز واستفسار</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top center, #353c31 0%, #121612 55%, #0a0c09 100%);
+      color: #f6f1e7;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
+    header {
+      background: linear-gradient(135deg, #1b251e 0%, #26352a 100%);
+      color: #f8ede0;
+      padding: 38px 28px;
+      border-radius: 0 0 36px 36px;
+      text-align: center;
+      box-shadow: 0 26px 90px rgba(0, 0, 0, 0.34);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 215, 120, 0.16), transparent 30%);
+      pointer-events: none;
+    }
+    .logo-box {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 18px;
+      padding: 10px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255, 220, 135, 0.22), rgba(223, 184, 110, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 20px 45px rgba(0,0,0,0.18);
+      overflow: hidden;
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    header p {
+      margin: 16px auto 0;
+      max-width: 720px;
+      opacity: 0.92;
+      font-size: 1.07rem;
+      color: #eee5d7;
+    }
+    .header-note {
+      margin: 20px auto 0;
+      max-width: 720px;
+      padding: 16px 20px;
+      border-radius: 22px;
+      background: rgba(56, 89, 50, 0.22);
+      border: 1px solid rgba(170, 210, 132, 0.3);
+      color: #f1f1d8;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .top-links {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .top-links a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f7ecd8;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .top-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 45px rgba(0, 0, 0, 0.28);
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .menu-link-box {
+      margin-top: 18px;
+      display: inline-flex;
+      justify-content: center;
+    }
+    .menu-link-box a {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d7b16b 0%, #9f7a3f 100%);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .menu-link-box a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.22);
+    }
+    .menu-logo-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .menu-logo-box img {
+      max-width: 180px;
+      width: 100%;
+      height: auto;
+    }
+    .section {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 0;
+      margin: 28px 0;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(194, 150, 72, 0.2);
+      color: #141414;
+      overflow: hidden;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 26px 30px;
+      border: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.12));
+      cursor: pointer;
+      text-align: right;
+    }
+    .section-header h2 {
+      margin: 0;
+      color: #3e2d12;
+      font-size: 1.9rem;
+      letter-spacing: 0.02em;
+    }
+    .toggle-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(62, 45, 18, 0.12);
+      color: #3e2d12;
+      font-size: 1.5rem;
+      transition: transform 0.25s ease;
+    }
+    .section.open .toggle-icon {
+      transform: rotate(180deg);
+    }
+    .section-content {
+      display: none;
+      padding: 0 30px 30px;
+    }
+    .section.open .section-content {
+      display: block;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .card {
+      background: linear-gradient(180deg, #fffdf8 0%, #f4ede2 100%);
+      border-radius: 26px;
+      padding: 26px;
+      border: 1px solid rgba(194, 150, 72, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.14);
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: #7a5b26;
+      font-size: 1.3rem;
+    }
+    .card p {
+      margin: 10px 0 0;
+      color: #3f3a31;
+    }
+    .note {
+      background: #fff8ef;
+      border-left: 5px solid #c78f44;
+      padding: 20px 22px;
+      border-radius: 22px;
+      margin-top: 24px;
+      color: #35290b;
+    }
+    form {
+      margin-top: 24px;
+    }
+    .form-grid {
+      display: grid;
+      gap: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #3a3a3a;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid #d9d3c6;
+      font-size: 1rem;
+      background: #fcfbf8;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      color: #2a2a2a;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #a97e3f;
+      box-shadow: 0 0 0 6px rgba(169, 126, 63, 0.12);
+      background: #fff;
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    button {
+      background: linear-gradient(135deg, #be973c 0%, #8a6a2f 100%);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 18px 24px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 18px 30px rgba(139, 92, 36, 0.28);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 34px rgba(139, 92, 36, 0.35);
+    }
+    .links-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .links-list li {
+      background: #faf5ef;
+      border-radius: 22px;
+      padding: 20px 24px;
+      border: 1px solid rgba(194, 150, 72, 0.18);
+      color: #3d3426;
+    }
+    .links-list a {
+      color: #5d4a21;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .contacts a {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: #4c3d21;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    @media (max-width: 720px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      .top-links {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo-box" aria-label="شعار بهار">
+        <img src="Bahar logo.png" alt="شعار بهار" />
+      </div>
+      <h1>مطعم وكافيه بهار</h1>
+      <p>تجربة فاخرة   مع تصميم أنيق وعصري يعكس الفخامة والأجواء الراقية.</p>
+      <div class="header-note">نستقبلكم من 9 الصبح لل12 الظهر فترة الافطار الصباحي و من 12 الظهر لل 12 بالليل مفتوح المنيو ما عدا الافطار الصباحي</div>
+      <div class="top-links">
+        <a href="#menu">رابط المنيو</a>
+        <a href="#booking">حجز طاولة مناسبات</a>
+        <a href="#contacts">أرقام التواصل</a>
+        <a href="#address-section">عنواننا</a>
+      </div>
+    </header>
+
+    <section class="section collapsed" id="menu">
+      <button type="button" class="section-header">
+        <h2>منيو</h2>
+        <span class="toggle-icon">+</span>
+      </button>
+      <div class="section-content">
+        <div class="menu-logo-box">
+          <img src="Bahar logo.png" alt="شعار بهار" />
+        </div>
+        <p>اختر القائمة المناسبة:</p>
+        <div class="menu-link-box">
+          <a href="https://baharrestocafe.github.io/Bahar-Express/" target="_blank" rel="noreferrer">تفضلو منيو السفرى</a>
+        </div>
+        <div class="menu-link-box">
+          <a href="https://www.morinamenu.com/bahar.rest.cafe" target="_blank" rel="noreferrer">تفضلوا تفاصيل داخل منيو الصالة</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collapsed" id="booking">
+      <button type="button" class="section-header">
+        <h2>حجز وتزيين طاولة عيد ميلاد</h2>
+        <span class="toggle-icon">+</span>
+      </button>
+      <div class="section-content">
+        <div class="grid-3">
+          <div class="card">
+            <h3>٢-٧ شخص</h3>
+            <p>السعر: ٣٥,٠٠٠</p>
+          </div>
+          <div class="card">
+            <h3>٨-١٢ شخص</h3>
+            <p>السعر: ٥٠,٠٠٠</p>
+          </div>
+          <div class="card">
+            <h3>فوق ١٢ شخص</h3>
+            <p>السعر: ٥,٠٠٠ لكل شخص</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>تنويه مهم:</strong>
+          لتثبيت الحجز يجب تسديد المبلغ مقدماً.
+          الدفع متاح عبر ماستر أو زين كاش أو نقدي.
+        </div>
+
+        <form id="bookingForm" onsubmit="sendWhatsApp(event)">
+          <div class="form-grid">
+            <div>
+              <label for="customerName">الاسم</label>
+              <input type="text" id="customerName" name="customerName" placeholder="الاسم الكامل" required />
+            </div>
+
+            <div>
+              <label for="phone">رقم الهاتف</label>
+              <input type="tel" id="phone" name="phone" placeholder="07xxxxxxxx" required />
+            </div>
+
+            <div>
+              <label for="people">عدد الأشخاص</label>
+              <input type="number" id="people" name="people" min="1" placeholder="عدد الضيوف" required />
+            </div>
+
+            <div>
+              <label for="cake">كيك أو بدون كيك</label>
+              <select id="cake" name="cake" required>
+                <option value="">اختر</option>
+                <option value="كيك">كيك</option>
+                <option value="بدون كيك">بدون كيك</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="date">التاريخ</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <div>
+              <label for="time">الساعة</label>
+              <input type="time" id="time" name="time" required />
+            </div>
+
+            <div>
+              <label for="decoration">رابط صورة الزينة اللي عجبتكم</label>
+              <input type="url" id="decoration" name="decoration" placeholder="رابط صورة الزينة" />
+            </div>
+
+            <div>
+              <label for="notes">ملاحظات إضافية</label>
+              <textarea id="notes" name="notes" placeholder="مثلاً: ألوان الزينة، طاولة خاصة، طلبات أخرى"></textarea>
+            </div>
+          </div>
+
+          <button type="submit">إرسال طلب الحجز عبر واتساب</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section collapsed" id="contacts">
+      <button type="button" class="section-header">
+        <h2>أرقام التواصل</h2>
+        <span class="toggle-icon">+</span>
+      </button>
+      <div class="section-content">
+        <div class="contacts">
+          <p><strong>واتساب الحجز والاستفسار:</strong></p>
+          <a href="https://wa.me/9647850007366" target="_blank" rel="noreferrer">07850007366</a><br />
+          <a href="https://wa.me/9647750007366" target="_blank" rel="noreferrer">07750007366</a>
+
+          <p><strong>أرقام التوصيل:</strong></p>
+          <a href="tel:+9647750007377">07750007377</a><br />
+          <a href="tel:+9647850007377">07850007377</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collapsed" id="address-section">
+      <button type="button" class="section-header">
+        <h2>عنواننا</h2>
+        <span class="toggle-icon">+</span>
+      </button>
+      <div class="section-content">
+        <div class="contacts">
+          <p><strong>عنواننا :</strong></p>
+          <p>نجف - شارع الحزام الأخضر - مقابل حي الفرات</p>
+          <p><strong>مطعم بهار</strong></p>
+          <div id="maps" class="menu-link-box">
+            <a href="https://maps.app.goo.gl/juYCcUYJJqFSgBtE8" target="_blank" rel="noreferrer">عرض على Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function sendWhatsApp(event) {
+      event.preventDefault();
+      const name = encodeURIComponent(document.getElementById("customerName").value.trim());
+      const phone = encodeURIComponent(document.getElementById("phone").value.trim());
+      const people = encodeURIComponent(document.getElementById("people").value.trim());
+      const cake = encodeURIComponent(document.getElementById("cake").value);
+      const date = encodeURIComponent(document.getElementById("date").value);
+      const time = encodeURIComponent(document.getElementById("time").value);
+      const decoration = encodeURIComponent(document.getElementById("decoration").value.trim() || "لا يوجد");
+      const notes = encodeURIComponent(document.getElementById("notes").value.trim() || "لا توجد ملاحظات");
+
+      const message =
+        "طلب حجز طاولة عيد ميلاد%0A" +
+        "الاسم: " + name + "%0A" +
+        "رقم الهاتف: " + phone + "%0A" +
+        "عدد الأشخاص: " + people + "%0A" +
+        "كيك أو بدون كيك: " + cake + "%0A" +
+        "التاريخ: " + date + "%0A" +
+        "الساعة: " + time + "%0A" +
+        "رابط صورة الزينة: " + decoration + "%0A" +
+        "ملاحظات: " + notes + "%0A" +
+        "دفع مقدماً: ماستر / زين كاش / نقدي";
+
+      const whatsappNumber = "9647850007366";
+      const url = "https://wa.me/" + whatsappNumber + "?text=" + message;
+      window.open(url, "_blank");
+    }
+
+    document.querySelectorAll('.section-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const section = header.closest('.section');
+        const isOpen = section.classList.toggle('open');
+        section.classList.toggle('collapsed', !isOpen);
+        const icon = header.querySelector('.toggle-icon');
+        if (icon) {
+          icon.textContent = isOpen ? '−' : '+';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
